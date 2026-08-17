@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wo trinken wir was, Anna? ✨</title>
+<meta name="description" content="Neun Bars in der Sternschanze – such dir eine aus.">
+<meta property="og:title" content="Wo trinken wir was, Anna? ✨">
+<meta property="og:description" content="Neun Bars in der Sternschanze – tipp dich durch und such dir eine aus. 🍸">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#1a1024">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍸</text></svg>">
+<style>
+  :root{
+    --bg:#160f1f;
+    --bg2:#1f1430;
+    --card:rgba(255,255,255,.055);
+    --card-b:rgba(255,255,255,.10);
+    --ink:#f6f0ff;
+    --muted:#b6a8c9;
+    --accent:#ffb37a;
+    --accent2:#ff8fb1;
+    --ok:#7ee0a8;
+    --radius:20px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(1200px 700px at 15% -10%, #3a1f4d 0%, transparent 60%),
+      radial-gradient(900px 600px at 90% 8%, #4a2340 0%, transparent 55%),
+      linear-gradient(180deg, var(--bg) 0%, var(--bg2) 55%, #140d1c 100%);
+    background-attachment:fixed;
+    color:var(--ink);
+    font-family:ui-rounded,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    font-size:17px;line-height:1.5;
+    padding:0 0 190px;
+    overflow-x:hidden;
+  }
+  .wrap{max-width:640px;margin:0 auto;padding:0 18px}
+
+  /* ---------- Header ---------- */
+  header{padding:38px 0 6px;text-align:center;position:relative}
+  .hi{font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);opacity:.85;margin-bottom:10px}
+  h1{
+    font-size:clamp(30px,8.5vw,42px);line-height:1.1;margin:0 0 12px;font-weight:800;
+    background:linear-gradient(100deg,#fff 10%,var(--accent) 55%,var(--accent2) 95%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .sub{color:var(--muted);margin:0 auto;max-width:34ch}
+  .when{
+    display:inline-flex;align-items:center;gap:8px;margin-top:16px;
+    padding:9px 16px;border-radius:999px;
+    background:rgba(255,179,122,.12);border:1px solid rgba(255,179,122,.3);
+    color:var(--accent);font-size:14.5px;font-weight:600;
+  }
+
+  /* ---------- Karte ---------- */
+  .map{margin:26px 0 4px;border-radius:var(--radius);overflow:hidden;border:1px solid var(--card-b);background:rgba(0,0,0,.2)}
+  .map svg{display:block;width:100%;height:auto}
+
+  /* ---------- Filter ---------- */
+  .filters{
+    display:flex;gap:8px;overflow-x:auto;padding:18px 18px 6px;margin:0 -18px;
+    scrollbar-width:none;-ms-overflow-style:none;
+  }
+  .filters::-webkit-scrollbar{display:none}
+  .chip{
+    flex:0 0 auto;border:1px solid var(--card-b);background:var(--card);color:var(--muted);
+    padding:9px 15px;border-radius:999px;font-size:14.5px;font-weight:600;cursor:pointer;
+    transition:.18s;font-family:inherit;
+  }
+  .chip[aria-pressed="true"]{background:linear-gradient(100deg,var(--accent),var(--accent2));color:#2a1220;border-color:transparent}
+  .count{color:var(--muted);font-size:13.5px;padding:12px 2px 2px;letter-spacing:.02em}
+
+  /* ---------- Bar-Karten ---------- */
+  .list{display:flex;flex-direction:column;gap:16px;margin-top:6px}
+  .bar{
+    background:var(--card);border:1px solid var(--card-b);border-radius:var(--radius);
+    overflow:hidden;backdrop-filter:blur(10px);transition:.25s;
+    animation:pop .45s backwards;
+  }
+  @keyframes pop{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .bar.picked{border-color:var(--ok);box-shadow:0 0 0 1px var(--ok),0 12px 40px -12px rgba(126,224,168,.45)}
+  .thumb{
+    height:132px;position:relative;display:flex;align-items:center;justify-content:center;
+    font-size:52px;filter:saturate(1.05);
+  }
+  .thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .thumb .badge{
+    position:absolute;right:12px;top:12px;background:rgba(0,0,0,.45);backdrop-filter:blur(6px);
+    color:#fff;font-size:12px;font-weight:700;padding:5px 11px;border-radius:999px;border:1px solid rgba(255,255,255,.18)
+  }
+  .body{padding:16px 17px 17px}
+  .bar h2{margin:0 0 3px;font-size:21px;font-weight:800;letter-spacing:-.01em}
+  .adr{color:var(--muted);font-size:14px;margin:0 0 10px}
+  .desc{margin:0 0 12px;font-size:15.5px;color:#e6dcf3}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+  .tag{font-size:12.5px;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.07);color:var(--muted);border:1px solid rgba(255,255,255,.07)}
+  .open{display:flex;align-items:center;gap:7px;font-size:13.5px;color:var(--muted);margin-bottom:14px}
+  .open b{color:#dcd0ee;font-weight:600}
+  .row{display:flex;gap:9px}
+  .btn{
+    flex:1;display:inline-flex;align-items:center;justify-content:center;gap:7px;
+    padding:13px 12px;border-radius:14px;font-size:15.5px;font-weight:700;cursor:pointer;
+    border:1px solid var(--card-b);background:rgba(255,255,255,.06);color:var(--ink);
+    text-decoration:none;font-family:inherit;transition:.18s;
+  }
+  .btn:active{transform:scale(.97)}
+  .btn.pick{background:linear-gradient(100deg,var(--accent),var(--accent2));color:#33141f;border-color:transparent}
+  .bar.picked .btn.pick{background:var(--ok);color:#0e2c1c}
+  .btn{white-space:nowrap}
+  .btn.map-btn{flex:0 0 auto;padding:13px 14px;font-size:14px;color:var(--muted)}
+  .btn.pick{min-width:0;font-size:15px}
+
+  /* ---------- Footer-Leiste ---------- */
+  .bottom{
+    position:fixed;left:0;right:0;bottom:0;z-index:20;
+    background:linear-gradient(180deg,rgba(20,13,28,.55),rgba(16,10,22,.97) 38%);
+    backdrop-filter:blur(16px);border-top:1px solid rgba(255,255,255,.09);
+    padding:14px 18px calc(16px + env(safe-area-inset-bottom));
+    transform:translateY(102%);transition:transform .35s cubic-bezier(.2,.9,.3,1.2);
+  }
+  .bottom.on{transform:none}
+  .bottom .inner{max-width:640px;margin:0 auto}
+  .choice{font-size:15px;margin:0 0 11px;color:var(--muted)}
+  .choice b{color:var(--ink)}
+  .wa{
+    display:flex;align-items:center;justify-content:center;gap:9px;width:100%;
+    padding:16px;border-radius:16px;background:#25D366;color:#08331b;
+    font-weight:800;font-size:17px;text-decoration:none;border:0;font-family:inherit;
+  }
+  .wa:active{transform:scale(.985)}
+
+  .dice{
+    display:block;width:100%;margin:22px 0 4px;padding:15px;border-radius:16px;
+    border:1px dashed rgba(255,179,122,.45);background:rgba(255,179,122,.07);
+    color:var(--accent);font-weight:700;font-size:16px;cursor:pointer;font-family:inherit;
+  }
+  .dice:active{transform:scale(.985)}
+  footer{text-align:center;color:var(--muted);font-size:13.5px;padding:26px 0 6px;opacity:.75}
+
+  .conf{position:fixed;top:-14px;width:10px;height:14px;z-index:50;pointer-events:none;border-radius:2px}
+  @keyframes fall{to{transform:translateY(105vh) rotate(720deg);opacity:.9}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <div class="hi">Ein kleines Menü für dich</div>
+    <h1 id="title">Anna, wo wollen wir hin?</h1>
+    <p class="sub">Neun Bars in der Sternschanze. Guck dich in Ruhe um, tipp auf die, die dich anlacht – den Rest mach ich.</p>
+    <div class="when" id="when">🕗 <span id="whenText">Zeit steht ja schon ✓</span></div>
+  </header>
+
+  <div class="map" aria-hidden="true">
+    <svg viewBox="0 0 640 210" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#2a1a3c"/><stop offset="1" stop-color="#1b1128"/>
+        </linearGradient>
+        <linearGradient id="g2" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#ffb37a"/><stop offset="1" stop-color="#ff8fb1"/>
+        </linearGradient>
+      </defs>
+      <rect width="640" height="210" fill="url(#g1)"/>
+      <!-- Schulterblatt -->
+      <path d="M60 178 C150 150 210 110 268 60 L300 22" stroke="url(#g2)" stroke-width="7" fill="none" stroke-linecap="round" opacity=".95"/>
+      <!-- Susannenstr / Bartelsstr -->
+      <path d="M120 196 C180 160 250 140 340 132" stroke="#ffffff" stroke-width="3" fill="none" opacity=".28" stroke-linecap="round"/>
+      <path d="M186 200 C230 150 280 120 360 96" stroke="#ffffff" stroke-width="3" fill="none" opacity=".22" stroke-linecap="round"/>
+      <!-- Bahntrasse -->
+      <path d="M330 8 C400 60 470 92 620 108" stroke="#ffffff" stroke-width="4" fill="none" opacity=".18" stroke-dasharray="12 9"/>
+      <!-- Schanzenpark -->
+      <ellipse cx="486" cy="52" rx="88" ry="40" fill="#7ee0a8" opacity=".16"/>
+      <text x="486" y="57" font-size="14" fill="#a9dcc0" text-anchor="middle" font-family="sans-serif" opacity=".85">Schanzenpark</text>
+      <!-- Wasserturm -->
+      <circle cx="540" cy="152" r="16" fill="none" stroke="#ffffff" stroke-width="3" opacity=".3"/>
+      <circle cx="540" cy="152" r="5" fill="#ffb37a" opacity=".6"/>
+      <!-- Punkte -->
+      <circle cx="170" cy="150" r="5" fill="#ffb37a"/><circle cx="238" cy="104" r="5" fill="#ff8fb1"/>
+      <circle cx="292" cy="62" r="5" fill="#ffb37a"/><circle cx="118" cy="176" r="4.5" fill="#ff8fb1"/>
+      <circle cx="352" cy="118" r="4.5" fill="#ffb37a"/>
+      <text x="300" y="196" font-size="15" fill="#c9b8dd" text-anchor="middle" font-family="sans-serif" letter-spacing="4" opacity=".8">STERNSCHANZE</text>
+    </svg>
+  </div>
+
+  <div class="filters" id="filters"></div>
+  <div class="count" id="count"></div>
+
+  <div class="list" id="list"></div>
+
+  <button class="dice" id="dice">🎲 Kannst du dich nicht entscheiden? Überrasch mich</button>
+
+  <footer>Gebaut für dich · Sternschanze, Hamburg</footer>
+</div>
+
+<div class="bottom" id="bottom">
+  <div class="inner">
+    <p class="choice">Deine Wahl: <b id="choiceName">–</b></p>
+    <a class="wa" id="waBtn" href="#" target="_blank" rel="noopener">✅ Schick's an <span id="vonName">Fabian</span></a>
+  </div>
+</div>
+
+<script>
+/* =====================================================================
+   CONFIG – hier kannst du alles anpassen
+   ===================================================================== */
+const CONFIG = {
+  ihrName:   "Anna",          // Ihr Name (Anrede oben)
+  meinName:  "Fabian",        // Dein Name (steht auf dem WhatsApp-Button)
+  nummer:    "",              // Deine WhatsApp-Nummer, international ohne + und ohne 0.
+                              // Empfehlung: leer lassen und stattdessen ?to=4917… an den Link hängen
+  zeit:      "Freitag, 20/21 Uhr steht ja schon ✓"   // Erscheint oben in der Zeile. "" = ausblenden
+};
+
+/* Link-Parameter überschreiben CONFIG:  ?name=…  ?von=…  ?to=…  ?zeit=… */
+const P = new URLSearchParams(location.search);
+if (P.get("name")) CONFIG.ihrName  = P.get("name");
+if (P.get("von"))  CONFIG.meinName = P.get("von");
+if (P.get("to"))   CONFIG.nummer   = P.get("to").replace(/\D/g,"");
+if (P.get("zeit")) CONFIG.zeit     = P.get("zeit");
+
+/* =====================================================================
+   DIE BARS
+   img: "" lassen = hübsche Farbkachel mit Emoji.
+   Foto einsetzen? Google Maps → Bar → Foto → Rechtsklick → „Bildadresse
+   kopieren" → hier bei img: einfügen.
+   ===================================================================== */
+const BARS = [
+  {
+    name:"Katze",
+    adresse:"Schulterblatt 88",
+    text:"Der Klassiker der Schanze und immer noch gut: gute Cocktails, faire Preise, freundlich laut. Wenn wir uns nicht entscheiden können, hier geht nie was schief.",
+    tags:["Cocktails","Lebendig","Klassiker"],
+    offen:"Täglich ab 12 Uhr",
+    kat:["cocktails","lebendig"],
+    emoji:"🐈", farbe:["#ff8fb1","#a86bd8"], img:""
+  },
+  {
+    name:"Blattgold",
+    adresse:"Schulterblatt 83",
+    text:"Helles Ecklokal mit großen Fenstern zum Rausgucken. Schöne Drinks, gutes veggie Essen – falls wir merken, dass wir doch Hunger haben.",
+    tags:["Cocktails","Auch Essen","Fensterplatz"],
+    offen:"Di–Do ab 17, Fr/Sa ab 9 Uhr · Mo Ruhetag",
+    kat:["cocktails","gemuetlich","draussen"],
+    emoji:"🌿", farbe:["#ffcf7a","#f0885f"], img:""
+  },
+  {
+    name:"7ieben Bar",
+    adresse:"Schulterblatt 86",
+    text:"Klassische Cocktailbar mitten im Getümmel, mit Happy Hour und ordentlich Auswahl. Gut für „einen zum Ankommen\", bevor wir weiterziehen.",
+    tags:["Cocktails","Happy Hour","Zentral"],
+    offen:"Mo–Do ab 15, Fr/Sa ab 15 Uhr",
+    kat:["cocktails","lebendig"],
+    emoji:"🍹", farbe:["#78d3ff","#7a86ff"], img:""
+  },
+  {
+    name:"Efi Bar – Weingeschwister",
+    adresse:"Lagerstraße 30",
+    text:"Kleine, feine Weinbar. Ein paar richtig gute Gläser, Burrata und Oliven dazu, und man sitzt schnell zwei Stunden länger als geplant.",
+    tags:["Wein","Ruhig","Snacks"],
+    offen:"Mo–Do ab 17, Fr/Sa ab 14 Uhr · So zu",
+    kat:["wein","gemuetlich"],
+    emoji:"🍷", farbe:["#e06b8b","#8c3f6b"], img:""
+  },
+  {
+    name:"Berliner Betrüger",
+    adresse:"Juliusstraße 15",
+    text:"Gemütliche Weinstube in einer der ruhigeren Straßen, warmes Licht, ein Kicker in der Ecke und im Sommer Plätze draußen auf dem Gehweg.",
+    tags:["Wein","Gemütlich","Draußen"],
+    offen:"Täglich ab 15 Uhr",
+    kat:["wein","gemuetlich","draussen"],
+    emoji:"🕯️", farbe:["#ff9f7a","#c25b4e"], img:""
+  },
+  {
+    name:"Le Fonque",
+    adresse:"Juliusstraße 33",
+    text:"Schick eingerichtet, warmes Licht, und aufgelegt wird von Platte: Soul, Jazz, Boogie, Disco. Meine heimliche Empfehlung, wenn du Musik magst.",
+    tags:["Musik","Vinyl","Später Abend"],
+    offen:"Täglich ab 21 Uhr",
+    kat:["musik","gemuetlich"],
+    emoji:"🎧", farbe:["#c084fc","#6d4bd8"], img:""
+  },
+  {
+    name:"Craft Bier Bar",
+    adresse:"Max-Brauer-Allee 275",
+    text:"Rund 30 wechselnde Biere vom Fass und eine Wand voller Flaschen. Die Leute hinterm Tresen erklären dir geduldig alles – und es gibt Pizza.",
+    tags:["Craft Beer","Pizza","Entspannt"],
+    offen:"Mo–Do ab 17, Fr/Sa ab 17 Uhr · So zu",
+    kat:["bier","gemuetlich"],
+    emoji:"🍺", farbe:["#ffc46b","#c98a2e"], img:""
+  },
+  {
+    name:"Absinth Bar",
+    adresse:"Schanzenstraße 99",
+    text:"Winzig, dunkel, ein Klavier in der Ecke und Absinth aus aller Welt. Kein Ort für nebenbei – aber der beste Gesprächsstoff des Abends.",
+    tags:["Besonders","Klein","Klavier"],
+    offen:"Mi ab 19, Do–Sa ab 20 Uhr · Mo/Di/So zu",
+    kat:["besonders","gemuetlich"],
+    emoji:"🧚", farbe:["#7ee0a8","#2f9e7a"], img:""
+  },
+  {
+    name:"Haus 73",
+    adresse:"Schulterblatt 73",
+    text:"Café, Bar und Bühne in einem – oft läuft irgendwas: Konzert, Quiz, Lesung. Unkompliziert, viel Platz, man kann sich gut unterhalten.",
+    tags:["Unkompliziert","Events","Viel Platz"],
+    offen:"Di–Do ab 12, Fr/Sa ab 12 Uhr · Mo zu",
+    kat:["musik","lebendig","draussen"],
+    emoji:"🎪", farbe:["#8fb8ff","#4f63c4"], img:""
+  }
+];
+
+const KATEGORIEN = [
+  {id:"alle",      label:"Alle 9"},
+  {id:"cocktails", label:"🍸 Cocktails"},
+  {id:"wein",      label:"🍷 Wein"},
+  {id:"bier",      label:"🍺 Craft Beer"},
+  {id:"musik",     label:"🎶 Musik"},
+  {id:"gemuetlich",label:"🕯️ Gemütlich"},
+  {id:"draussen",  label:"🌤️ Draußen sitzen"},
+  {id:"besonders", label:"✨ Was Besonderes"}
+];
+
+/* =====================================================================
+   Rendering
+   ===================================================================== */
+const $ = s => document.querySelector(s);
+let filter = "alle", picked = null;
+
+$("#title").textContent = CONFIG.ihrName + ", wo wollen wir hin?";
+$("#vonName").textContent = CONFIG.meinName;
+document.title = "Wo trinken wir was, " + CONFIG.ihrName + "? ✨";
+if (CONFIG.zeit) { $("#whenText").textContent = CONFIG.zeit; }
+else { $("#when").style.display = "none"; }
+
+const filtersEl = $("#filters");
+KATEGORIEN.forEach(k => {
+  const b = document.createElement("button");
+  b.className = "chip"; b.textContent = k.label;
+  b.setAttribute("aria-pressed", k.id === "alle");
+  b.onclick = () => { filter = k.id; [...filtersEl.children].forEach(c => c.setAttribute("aria-pressed","false")); b.setAttribute("aria-pressed","true"); render(); };
+  filtersEl.appendChild(b);
+});
+
+function mapsLink(bar){
+  return "https://www.google.com/maps/search/?api=1&query=" +
+         encodeURIComponent(bar.name + ", " + bar.adresse + ", Hamburg");
+}
+
+function render(){
+  const list = $("#list");
+  const shown = BARS.filter(b => filter === "alle" || b.kat.includes(filter));
+  $("#count").textContent = shown.length === BARS.length
+      ? "Alle neun – in keiner besonderen Reihenfolge"
+      : shown.length + (shown.length === 1 ? " Bar passt dazu" : " Bars passen dazu");
+  list.innerHTML = "";
+  shown.forEach((bar, i) => {
+    const el = document.createElement("article");
+    el.className = "bar" + (picked === bar.name ? " picked" : "");
+    el.style.animationDelay = (i * 55) + "ms";
+    el.innerHTML = `
+      <div class="thumb" style="background:linear-gradient(135deg,${bar.farbe[0]},${bar.farbe[1]})">
+        ${bar.img ? `<img src="${bar.img}" alt="${bar.name}" loading="lazy" onerror="this.remove()">` : ""}
+        <span>${bar.emoji}</span>
+        <span class="badge">${bar.tags[0]}</span>
+      </div>
+      <div class="body">
+        <h2>${bar.name}</h2>
+        <p class="adr">${bar.adresse} · Sternschanze</p>
+        <p class="desc">${bar.text}</p>
+        <div class="tags">${bar.tags.map(t => `<span class="tag">${t}</span>`).join("")}</div>
+        <div class="open">🕒 <b>${bar.offen}</b></div>
+        <div class="row">
+          <button class="btn pick">${picked === bar.name ? "Steht ✓" : "Die nehm ich ✨"}</button>
+          <a class="btn map-btn" href="${mapsLink(bar)}" target="_blank" rel="noopener" aria-label="${bar.name} bei Google Maps ansehen">📍 Google Maps</a>
+        </div>
+      </div>`;
+    el.querySelector(".pick").onclick = () => choose(bar, el);
+    list.appendChild(el);
+  });
+}
+
+function choose(bar, el){
+  picked = bar.name;
+  render();
+  $("#choiceName").textContent = bar.name + " (" + bar.adresse + ")";
+  const msg = "Ich hab gewählt 🎉 " + bar.name + " in der Schanze – ich freu mich! 🍸";
+  $("#waBtn").href = (CONFIG.nummer ? "https://wa.me/" + CONFIG.nummer + "?text=" : "https://wa.me/?text=")
+                   + encodeURIComponent(msg);
+  $("#bottom").classList.add("on");
+  konfetti();
+  const card = [...document.querySelectorAll(".bar")].find(c => c.querySelector("h2").textContent === bar.name);
+  if (card) card.scrollIntoView({behavior:"smooth", block:"center"});
+}
+
+$("#dice").onclick = () => {
+  const pool = BARS.filter(b => filter === "alle" || b.kat.includes(filter));
+  choose(pool[Math.floor(Math.random() * pool.length)]);
+};
+
+function konfetti(){
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const farben = ["#ffb37a","#ff8fb1","#7ee0a8","#c084fc","#ffe27a","#78d3ff"];
+  for (let i = 0; i < 70; i++){
+    const c = document.createElement("i");
+    c.className = "conf";
+    c.style.left = Math.random()*100 + "vw";
+    c.style.background = farben[i % farben.length];
+    c.style.animation = `fall ${1.5 + Math.random()*1.4}s ${Math.random()*0.45}s linear forwards`;
+    c.style.opacity = .95;
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 3600);
+  }
+}
+
+render();
+</script>
+</body>
+</html>
